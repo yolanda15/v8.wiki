@@ -24,7 +24,7 @@ https://github.com/nodejs/node/pull/54896
 * Revec
 > $ node --turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize
 
-### Test with turboshaft compiler only
+### Test with turboshaft only
 By default v8 enables lazy compilation and liftoff baseline compilation before tiering up to turbofan/turboshaft for advanced optimization. The AVX revectorization phase is enabled in Turboshaft. If the test only runs a few times, it may not get the chance to enter Turboshaft phase and get optimized to AVX-256.
 
 * Baseline
@@ -36,4 +36,34 @@ By default v8 enables lazy compilation and liftoff baseline compilation before t
 By default concurrent compilation is enabled which will make the output message mixed for different function units. It is recommended to disable concurrent compilation when trace for revectorization.
 > $ node --turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize --wasm-num-compilation-tasks=1
 
+
 ## Chrome
+### Windows
+**Steps**:
+1. Open a command window and go to the directory where Chrome.exe is located. It normally located at "C:\Program Files\Google\Chrome\Application\" or you can identify the Executable Path by opening “chrome://version/” from Chrome browser.
+2. Run below commands to launch Chrome browser with a clear disk cache:
+  * baseline:
+    > \>chrome.exe –user-data-dir=”%TEMP%\base” –js-flags="--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged"
+
+  * Revec:
+    > \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --turboshaft-wasm-revectorize"
+
+### Trace revectorization
+
+We can quickly verify if the revectorization is enabled successfully by enable logging and print out the trace to stderr. But this may generate too many messages, and we need to copy out console buffer manually.
+    > \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize --trace-wasm-revectorize" --no-sandbox --enable-logging=stderr
+
+### Generate console log
+
+To generate complete trace log, we need to add below build flag in “args.gn” and build Chromium manually:
+
+   `is_debug = false`
+
+   `is_official_build = true`
+
+   `disable_fieldtrial_testing_config = true`
+
+   `win_console_app = true`
+
+Then run below command to launch chrome and redirect the output to a log file:
+> \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize --trace-wasm-revectorize" --no-sandbox --enable-logging=stder > run.log 2>&1
