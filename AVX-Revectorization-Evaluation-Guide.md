@@ -66,4 +66,4 @@ To generate complete trace log, we need to add below build flag in “args.gn”
    `win_console_app = true`
 
 Then run below command to launch chrome and redirect the output to a log file:
-> \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize --trace-wasm-revectorize" --no-sandbox --enable-logging=stder > run.log 2>&1
+> \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize --trace-wasm-revectorize --wasm-num-compilation-tasks=1" --no-sandbox --enable-logging=stder > run.log 2>&1
