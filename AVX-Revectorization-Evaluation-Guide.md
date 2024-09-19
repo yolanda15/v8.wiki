@@ -17,6 +17,7 @@ The command line flags are as listed below:
 To enable wasm revectorization with node, please make sure to include below PR to update the build config files: 
 https://github.com/nodejs/node/pull/54896
 (This PR is approved and should be merged in a couple of days)
+Please also update node to the latest version or a version after Aug 25 that patched to V8 12.8.374.22.
 
 ### Default mode
 * Baseline
