@@ -50,12 +50,16 @@ By default concurrent compilation is enabled which will make the output message 
   * Revec:
     > \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags=--turboshaft-wasm-revectorize
 
-[For automation] Setup the Chrome flags with setting "–js-flags=--turboshaft-wasm-revectorize". Note that there is not additional " quotation marks after --js-flags. This seems not work with some automation API.  
+[For automation] Setup the Chrome flags with setting "–js-flags=--turboshaft-wasm-revectorize". Note that there is no additional " quotation marks after --js-flags. This seems not work with some automation API.  
 
-### Trace revectorization
+### Verify revectorization
 
 We can quickly verify if the revectorization is enabled successfully by enable logging and print out the trace to stderr. But this may generate too many messages, and we need to copy out console buffer manually.
     > \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize --trace-wasm-revectorize" --no-sandbox --enable-logging=stderr
+
+Or verify through the Tensorflow.js local benchmark:
+https://tensorflow.github.io/tfjs/e2e/benchmarks/local-benchmark/index.html
+Select backend as wasm, and models as MobileNetV2, you will likely see obvious speedup on the “Subseqent average(50 runs)” time.
 
 ### Generate console log
 
