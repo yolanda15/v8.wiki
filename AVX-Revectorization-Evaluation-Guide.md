@@ -55,7 +55,8 @@ By default concurrent compilation is enabled which will make the output message 
 ### Verify revectorization
 
 We can quickly verify if the revectorization is enabled successfully by enable logging and print out the trace to stderr. But this may generate too many messages, and we need to copy out console buffer manually.
-    > \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize --trace-wasm-revectorize" --no-sandbox --enable-logging=stderr
+
+> \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize --trace-wasm-revectorize" --no-sandbox --enable-logging=stderr
 
 Or verify through the Tensorflow.js local benchmark:
 https://tensorflow.github.io/tfjs/e2e/benchmarks/local-benchmark/index.html
