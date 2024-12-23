@@ -78,7 +78,10 @@ Then run below command to launch chrome and redirect the output to a log file:
 
 ## How to generate code to be revectorized
 There are three methods to select for conveniency:
-1. Compile the native AVX/AVX2 intrinsic code to wasm through Emscripten
+1. Compile the native AVX/AVX2 intrinsic code to wasm through Emscripten directly.
+   We started to support 256-bit AVX/AVX2 intrinsics for wasm by PRs:
+   - [Add 256-bit AVX intrinsic support](https://github.com/emscripten-core/emscripten/pull/22430) (merged)
+   - [Add 256-bit AVX2 intrinsic support](https://github.com/emscripten-core/emscripten/pull/23035) (approved) 
 
 2. Using Highway C++ library for WASM_EMU256 (a 2x unrolled version of wasm128) or similar [code pattern](https://github.com/google/highway/blob/master/hwy/ops/wasm_256-inl.h#L283).
 
