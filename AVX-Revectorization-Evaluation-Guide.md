@@ -76,7 +76,7 @@ To generate complete trace log, we need to add below build flag in “args.gn”
 Then run below command to launch chrome and redirect the output to a log file:
 > \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize --trace-wasm-revectorize --wasm-num-compilation-tasks=1" --no-sandbox --enable-logging > run.log 2>&1
 
-## How to generate code to be revectorized
+## How to generate revectorizable code
 There are three methods to select for conveniency:
 1. Compile the native AVX/AVX2 intrinsic code to wasm through Emscripten directly.
    We started to support 256-bit AVX/AVX2 intrinsics for wasm by PRs:
