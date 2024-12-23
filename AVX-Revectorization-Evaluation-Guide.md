@@ -1,10 +1,10 @@
 ## Overview
 
 Latest update is tracked in issue [#12716](https://issues.chromium.org/issues/42202660).
-The revectorization pass has been ported from V8’s turbofan compiler to the new turboshaft pipeline. The turboshaft wasm pipeline is in fintch trial and should be enabled by default soon. Before that we need to additional flag to enable turboshaft firstly to evaluate the revectorization performance.
+The revectorization pass has been ported from V8’s turbofan compiler to the new turboshaft pipeline. The turboshaft wasm pipeline is enabled by default after Chrome 132.0.6829.1 by [CL](https://chromium-review.googlesource.com/c/v8/v8/+/5953274). 
 
 The command line flags are as listed below:
-1. Baseline turboshaft:
+1. Baseline turboshaft (by default):
    _"--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged"_
 
 2. Enable revectorization:
@@ -15,8 +15,7 @@ The command line flags are as listed below:
 
 ## Node
 To enable wasm revectorization with node, please make sure to include below PR to update the build config files: 
-https://github.com/nodejs/node/pull/54896
-(This PR is approved and should be merged in a couple of days)
+https://github.com/nodejs/node/pull/54896 (merged after 2024, Dec 8th, in version 23.5.0)
 Please also update node to the latest version or a version after Aug 25 that patched to V8 12.8.374.22.
 
 ### Default mode
@@ -54,7 +53,7 @@ By default concurrent compilation is enabled which will make the output message 
 
 ### Verify revectorization
 
-We can quickly verify if the revectorization is enabled successfully by enable logging and print out the trace to stderr. But this may generate too many messages, and we need to copy out console buffer manually.
+We can quickly verify if the revectorization is enabled successfully by enable logging and print out the trace to stderr. But this may generate too many messages, and we need to copy out console buffer manually. (On Linux, you can redirect to the output to a file.)
 
 > \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--experimental-wasm-revectorize --trace-wasm-revectorize" --no-sandbox --enable-logging
 
@@ -76,3 +75,15 @@ To generate complete trace log, we need to add below build flag in “args.gn”
 
 Then run below command to launch chrome and redirect the output to a log file:
 > \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize --trace-wasm-revectorize --wasm-num-compilation-tasks=1" --no-sandbox --enable-logging > run.log 2>&1
+
+## How to generate code to be revectorized
+There are three methods to select for conveniency:
+1. Compile the native AVX/AVX2 intrinsic code to wasm through Emscripten
+
+2. Using Highway C++ library for WASM_EMU256 (a 2x unrolled version of wasm128) or similar [code pattern](https://github.com/google/highway/blob/master/hwy/ops/wasm_256-inl.h#L283).
+
+3. For general C/C++ compilation, make sure interleaved unrolling is enabled. In practice, passing below flags to the clang compiler: 
+   
+`   -mllvm -force-vector-interleave=2`
+   `-mllvm --pre-RA-sched=source`
+
