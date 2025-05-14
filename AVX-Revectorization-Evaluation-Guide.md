@@ -47,9 +47,9 @@ By default concurrent compilation is enabled which will make the output message 
     > \>chrome.exe –user-data-dir=”%TEMP%\base”
 
   * Revec:
-    > \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags=--turboshaft-wasm-revectorize
+    > \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags=--experimental-wasm-revectorize
 
-[For automation] Setup the Chrome flags with setting "–js-flags=--turboshaft-wasm-revectorize". Note that there is no additional " quotation marks after --js-flags. This seems not work with some automation API.  
+[For automation] Setup the Chrome flags with setting "–js-flags=--experimental-wasm-revectorize". Note that there is no additional " quotation marks after --js-flags. This seems not work with some automation API.
 
 ### Verify revectorization
 
