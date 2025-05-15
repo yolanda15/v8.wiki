@@ -20,21 +20,22 @@ Please also update node to the latest version or a version after Aug 25 that pat
 
 ### Default mode
 * Baseline
+Starting from 24.0, turboshaft wasm is enabled by default, no additional flags needed. If you run with an older version node.js, you need to enable turboshaft wasm manually as below:
 > $ node --turboshaft-wasm --turboshaft-wasm-instruction-selection-staged
 * Revec
-> $ node --turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize
+> $ node [--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged] --experimental-wasm-revectorize
 
 ### Test with turboshaft only
 By default v8 enables lazy compilation and liftoff baseline compilation before tiering up to turbofan/turboshaft for advanced optimization. The AVX revectorization phase is enabled in Turboshaft. If the test only runs a few times, it may not get the chance to enter Turboshaft phase and get optimized to AVX-256.
 
 * Baseline
-> $ node --turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --no-liftoff --no-wasm_lazy_compilation
+> $ node [--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged] --no-liftoff --no-wasm_lazy_compilation
 * Revec
-> $ node --turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --no-liftoff --no-wasm_lazy_compilation --experimental-wasm-revectorize
+> $ node [--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged] --no-liftoff --no-wasm_lazy_compilation --experimental-wasm-revectorize
 
 ### Trace revec
 By default concurrent compilation is enabled which will make the output message mixed for different function units. It is recommended to disable concurrent compilation when trace for revectorization.
-> $ node --turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize --wasm-num-compilation-tasks=1
+> $ node [--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged] --experimental-wasm-revectorize --wasm-num-compilation-tasks=1
 
 
 ## Chrome
@@ -74,7 +75,7 @@ To generate complete trace log, we need to add below build flag in “args.gn”
    `win_console_app = true`
 
 Then run below command to launch chrome and redirect the output to a log file:
-> \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged --experimental-wasm-revectorize --trace-wasm-revectorize --wasm-num-compilation-tasks=1" --no-sandbox --enable-logging > run.log 2>&1
+> \>chrome.exe –user-data-dir=”%TEMP%\revec” –js-flags="--experimental-wasm-revectorize --trace-wasm-revectorize --wasm-num-compilation-tasks=1" --no-sandbox --enable-logging > run.log 2>&1
 
 ## How to generate revectorizable code
 There are three methods to select for conveniency:
